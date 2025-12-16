@@ -20,11 +20,27 @@
 - **Audio Processing**: FFmpeg
 - **Build Tool**: PyInstaller
 
-## 🚀 使い方 (ユーザー向け)
-1. `dist/TranscribeApp/TranscribeApp.exe` を起動します。
+## 🚀 使い方
+
+### 方法A: 実行ファイルを使用する場合 (推奨)
+GitHubの **[Releases]** ページから最新のzipファイルをダウンロード・解凍し、中の `TranscribeApp.exe` を起動してください。
+(※ まだリリースページがない場合は、下の「開発者向け」の手順で自分でビルドする必要があります)
+
+1. `TranscribeApp.exe` を起動します。
 2. 動画ファイルを選択します。
 3. [GO] ボタンを押すと文字起こしが始まります。
 4. 完了すると保存ダイアログが表示され、`.srt` ファイルが出力されます。
+
+### 方法B: ソースコードから実行する場合
+Python環境がある方は、ソースコードを直接実行することもできます。
+
+```bash
+# 1. 依存ライブラリのインストール
+pip install -r requirements.txt
+
+# 2. アプリの起動
+python gui_app.py
+```
 
 ## 💻 開発者向け (ビルド方法)
 
