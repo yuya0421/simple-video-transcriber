@@ -2,6 +2,22 @@ import tkinter as tk
 from tkinter import filedialog, ttk, messagebox
 import threading
 import os
+import sys
+
+# Windows + PyInstaller + PyTorch fix for DLL loading
+if getattr(sys, 'frozen', False):
+    import pathlib
+    # _internal directory (where dependencies are)
+    base_path = sys._MEIPASS if hasattr(sys, '_MEIPASS') else os.path.dirname(os.path.abspath(__file__))
+    
+    # Add torch/lib to DLL search path
+    torch_lib_path = os.path.join(base_path, 'torch', 'lib')
+    if os.path.exists(torch_lib_path) and hasattr(os, 'add_dll_directory'):
+        try:
+            os.add_dll_directory(torch_lib_path)
+        except Exception:
+            pass
+
 import transcribe
 
 class TranscribeApp:

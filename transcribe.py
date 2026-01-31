@@ -2,6 +2,10 @@ import whisper
 import argparse
 import os
 import datetime
+import warnings
+
+# Suppress FP16 warning on CPU
+warnings.filterwarnings("ignore", message="FP16 is not supported on CPU; using FP32 instead")
 
 def format_timestamp(seconds):
     """
